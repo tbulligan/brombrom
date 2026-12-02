@@ -44,13 +44,29 @@ def test_linda_polder_balanced_and_avoid_busy():
 
 @requires_osmand
 def test_friesland_avoid_busy_bypasses_leeuwarden_without_polder_detours():
-    # Franeker -> Dokkum: avoid_busy_roads must bypass downtown Leeuwarden via quiet northern corridor
+    # Franeker -> Dokkum: avoid_busy_roads must bypass downtown Leeuwarden via quiet northern corridor (in real COMPLEX mode)
     res_fd = run_osmand_route((53.18545, 5.49580), (53.3250, 6.0000), avoid_busy_roads=True)
     assert res_fd["valid"], f"No route found: {res_fd['error']}"
     names_fd = _road_names(res_fd)
-    assert res_fd["distance_m"] < 49000.0, f"Excessive detour on Franeker->Dokkum: {res_fd['distance_m'] / 1000.0:.2f} km"
-    for city_road in ("harlingerstraatweg", "dammelaan", "groeneweg", "westerplantage"):
+    assert res_fd["distance_m"] < 50000.0, f"Excessive detour on Franeker->Dokkum: {res_fd['distance_m'] / 1000.0:.2f} km"
+    for city_road in ("harlingerstraatweg", "dammelaan", "groeneweg", "westerplantage", "lekkumerweg"):
         assert not any(city_road in n for n in names_fd), f"Routed through Leeuwarden ({city_road}): {names_fd}"
+
+    # Hitzum/Franeker -> Dokkum NE with intermediate stops in Menaam & Britsum:
+    # must stay on northern rural corridor (no Ritsumasyl/Leeuwarden/Lekkum/Wyns COMPLEX loop and no Salverd/Zweins detour)
+    res_vias = run_osmand_route(
+        (53.165, 5.515),
+        (53.340, 6.025),
+        vias=[(53.214, 5.658), (53.252, 5.786)],
+        avoid_busy_roads=True,
+    )
+    assert res_vias["valid"], f"No route found: {res_vias['error']}"
+    names_vias = _road_names(res_vias)
+    assert res_vias["distance_m"] < 57000.0, f"Detoured on Menaam/Britsum route: {res_vias['distance_m'] / 1000.0:.2f} km"
+    for bad_road in ("dammelaan", "harlingerstraatweg", "lekkumerweg", "wyns", "sylsterdyk", "mieddyk", "salverderweg", "zweinserweg"):
+        assert not any(bad_road in n for n in names_vias), f"Detour hit {bad_road}: {names_vias}"
+    assert any("schalsumerweg" in n for n in names_vias), f"Expected direct Peins/Schalsumerweg: {names_vias}"
+    assert any("zuidermiedweg" in n for n in names_vias), f"Expected northern Zuidermiedweg corridor: {names_vias}"
 
     # Slappeterp -> Franeker: quiet rural tertiary 80 km/h (Schalsumerweg) must not trigger Zweins/Salverd detour
     res_sf = run_osmand_route((53.21655, 5.63095), (53.18545, 5.49580), avoid_busy_roads=True)

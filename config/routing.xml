@@ -330,9 +330,9 @@
 			<select value="0.45" t="surface" v="ground"/>
 			<!-- Avoid busy roads: rural 80 km/h (always stricter than <=70 km/h urban arterials) -->
 			<if param="avoid_busy_roads">
-				<select value="0.45" t="maxspeed" v="80"/>
-				<select value="0.45" t="maxspeed:motorcar" v="80"/>
-				<select value="0.45" t="zone:maxspeed" v="NL:80"/>
+				<select value="0.49" t="maxspeed" v="80"/>
+				<select value="0.49" t="maxspeed:motorcar" v="80"/>
+				<select value="0.49" t="zone:maxspeed" v="NL:80"/>
 			</if>
 			<select value="0.5" t="surface" v="gravel"/>
 			<select value="0.5" t="surface" v="unpaved"/>

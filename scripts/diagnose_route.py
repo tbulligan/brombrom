@@ -43,6 +43,7 @@ def run_osmand_route(
     obf_path=DEFAULT_OBF,
     routing_xml=DEFAULT_ROUTING_XML,
     extra_params=None,
+    mode="complex",
 ):
     """Run OsmAnd's real RoutePlannerFrontEnd and return parsed route dict."""
     params = dict(DEFAULT_VEHICLE_PARAMS)
@@ -60,6 +61,7 @@ def run_osmand_route(
         f"{start[0]},{start[1]}",
         f"{end[0]},{end[1]}",
         "--json",
+        f"--mode={mode}",
     ]
     for lat, lon in (vias or []):
         cmd.append(f"via={lat},{lon}")
@@ -226,6 +228,7 @@ def main():
     parser.add_argument("--param", action="append", default=[], help="Extra routing.xml param 'key=val' (repeatable)")
     parser.add_argument("--obf", default=DEFAULT_OBF, help=f"Path to OBF map (default: {DEFAULT_OBF})")
     parser.add_argument("--routing-xml", default=DEFAULT_ROUTING_XML, help=f"Path to routing.xml (default: {DEFAULT_ROUTING_XML})")
+    parser.add_argument("--mode", choices=("complex", "normal", "base"), default="complex", help="OsmAnd RouteCalculationMode (default: complex, matching Android/iOS)")
     parser.add_argument("--gap-only", action="store_true", help="Skip OsmAnd and run NetworkX gap analysis directly")
     args = parser.parse_args()
 
@@ -262,6 +265,7 @@ def main():
         obf_path=args.obf,
         routing_xml=args.routing_xml,
         extra_params=extra_params,
+        mode=args.mode,
     )
 
     if not result["valid"]:
@@ -271,7 +275,7 @@ def main():
             diagnose_gap(leg_a[0], leg_a[1], leg_b[0], leg_b[1])
         sys.exit(2)
 
-    print(f"\n--- OsmAnd BromBrom Route (avoid_busy_roads={args.avoid_busy}) ---")
+    print(f"\n--- OsmAnd BromBrom Route (avoid_busy_roads={args.avoid_busy}, mode={args.mode}) ---")
     for seg in result["segments"]:
         print(
             f"  {seg['name']:<32} {seg['highway']:<14} max={seg['maxspeed']:<3} "

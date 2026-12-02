@@ -8,7 +8,7 @@ import net.osmand.router.*;
  * Runs OsmAnd's real RoutePlannerFrontEnd against a compiled BromBrom OBF + routing.xml.
  * Invoked directly via JDK 17+ single-file source launcher:
  *   java -Xmx2G -cp "tools/OsmAndMapCreator/OsmAndMapCreator.jar:tools/OsmAndMapCreator/lib/*" \
- *     scripts/OsmAndRouteCheck.java <obf> <routing.xml> <startLat,lon> <endLat,lon> [--json] [via=lat,lon ...] [key=val ...]
+ *     scripts/OsmAndRouteCheck.java <obf> <routing.xml> <startLat,lon> <endLat,lon> [--json] [--mode=complex|normal|base] [via=lat,lon ...] [key=val ...]
  */
 public class OsmAndRouteCheck {
     private static final long BROMBROM_ID_OFFSET = 50_000_000_000L;
@@ -36,7 +36,7 @@ public class OsmAndRouteCheck {
 
     public static void main(String[] args) throws Exception {
         if (args.length < 4) {
-            System.err.println("Usage: OsmAndRouteCheck <obf> <routing.xml> <startLat,lon> <endLat,lon> [--json] [via=lat,lon ...] [key=val ...]");
+            System.err.println("Usage: OsmAndRouteCheck <obf> <routing.xml> <startLat,lon> <endLat,lon> [--json] [--mode=complex|normal|base] [via=lat,lon ...] [key=val ...]");
             System.exit(1);
         }
         File obfFile = new File(args[0]);
@@ -45,11 +45,20 @@ public class OsmAndRouteCheck {
         LatLon end = parseLatLon(args[3]);
 
         boolean jsonOut = false;
+        RoutePlannerFrontEnd.RouteCalculationMode calcMode = RoutePlannerFrontEnd.RouteCalculationMode.COMPLEX;
         Map<String, String> params = new LinkedHashMap<>();
         List<LatLon> intermediates = new ArrayList<>();
         for (int i = 4; i < args.length; i++) {
             if ("--json".equals(args[i])) {
                 jsonOut = true;
+            } else if (args[i].startsWith("--mode=")) {
+                String rawMode = args[i].substring(7).toUpperCase(Locale.US);
+                try {
+                    calcMode = RoutePlannerFrontEnd.RouteCalculationMode.valueOf(rawMode);
+                } catch (IllegalArgumentException ex) {
+                    System.err.println("Invalid mode '" + rawMode + "' (expected complex, normal, or base)");
+                    System.exit(1);
+                }
             } else if (args[i].startsWith("--")) {
                 System.err.println("Unknown flag: " + args[i]);
                 System.exit(1);
@@ -81,7 +90,7 @@ public class OsmAndRouteCheck {
                 planner.setUseFastRecalculation(false);
                 RoutingContext ctx = planner.buildRoutingContext(
                     cfg, null, new BinaryMapIndexReader[]{reader},
-                    RoutePlannerFrontEnd.RouteCalculationMode.NORMAL
+                    calcMode
                 );
                 res = planner.searchRoute(ctx, start, end, intermediates.isEmpty() ? null : intermediates);
             } catch (RuntimeException ex) {

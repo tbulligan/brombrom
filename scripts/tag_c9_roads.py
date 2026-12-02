@@ -27,6 +27,42 @@ SPLIT_WAY_ID_START = 90_000_000_000
 BROMBROM_TAG_KEY = "cemt"
 BROMBROM_TAG_VAL = "brombrom"
 
+# OsmAndMapCreator's MapRoutingTypes only indexes motorway/trunk/primary/secondary/tertiary/ferry in OBF BASE routing.
+# Android/iOS COMPLEX (2-phase) mode runs Phase 1 on BASE alone for legs >18km, blinding it to rural unclassified roads
+# and microcar=yes cycleways unless promoted to tertiary in this routing-only OBF (indexMap=false).
+_BASE_HIGHWAYS = {
+    "motorway", "motorway_link", "trunk", "trunk_link",
+    "primary", "primary_link", "secondary", "secondary_link",
+    "tertiary", "tertiary_link",
+}
+_PROMOTABLE_RURAL_HIGHWAYS = {"unclassified", "road"}
+_PROMOTABLE_EXEMPTION_HIGHWAYS = {"unclassified", "road", "cycleway", "path", "busway"}
+_HARD_BLOCKED_ACCESS = {"no", "private", "agricultural", "forestry", "emergency"}
+_ALLOWED_ACCESS = {"yes", "permissive", "designated", "destination", "customers", "official"}
+
+
+def _promote_for_base_routing(tags, *, has_microcar_yes=False):
+    """Promote routable rural unclassified/road ways and microcar=yes links to tertiary for OBF BASE indexing."""
+    if tags.get("microcar") == "no" or tags.get("motorroad") == "yes" or tags.get("construction") == "yes":
+        return
+    hw = tags.get("highway")
+    if hw in _BASE_HIGHWAYS:
+        return
+    if has_microcar_yes:
+        # Keep service/residential/living_street/track intact so routing.xml speed/priority/unpaved penalties still apply.
+        if hw in _PROMOTABLE_EXEMPTION_HIGHWAYS:
+            tags["highway"] = "tertiary"
+        return
+    if hw in _PROMOTABLE_RURAL_HIGHWAYS:
+        # Follow routing.xml access precedence (motorcar -> motor_vehicle -> vehicle -> access) so e.g. motor_vehicle=yes overrides access=no.
+        for key in ("motorcar", "motor_vehicle", "vehicle", "access"):
+            val = tags.get(key)
+            if val in _HARD_BLOCKED_ACCESS:
+                return
+            if val in _ALLOWED_ACCESS:
+                break
+        tags["highway"] = "tertiary"
+
 
 class TagC9Handler(osmium.SimpleHandler):
     def __init__(self, writer, forbidden_ways, way_snaps, exemption_ways=None, via_way_ids=None):
@@ -100,6 +136,7 @@ class TagC9Handler(osmium.SimpleHandler):
         tags[BROMBROM_TAG_KEY] = BROMBROM_TAG_VAL
 
         if not is_forbidden and not has_microcar_no and not has_microcar_yes and not strip_invalid_path_microcar:
+            _promote_for_base_routing(tags)
             self.writer.add_way(w.replace(id=offset_id, tags=tags))
             return
 
@@ -112,6 +149,7 @@ class TagC9Handler(osmium.SimpleHandler):
             for tag in ['motor_vehicle', 'vehicle', 'access', 'motorcar']:
                 tags[tag] = 'yes'
             tags['microcar'] = 'yes'
+            _promote_for_base_routing(tags, has_microcar_yes=True)
 
         # 1. Existing OSM Coverage: Promote 'microcar=no' to 'motor_vehicle=no'
         # This ensures OsmAnd (which mainly looks at motor_vehicle) respects these.
@@ -172,11 +210,13 @@ class TagC9Handler(osmium.SimpleHandler):
                         tags_B = tags.copy()
 
                         if restrict_B:
+                            _promote_for_base_routing(tags_A)
                             tags_B['motor_vehicle'] = 'no'
                             tags_B['microcar'] = 'no'
                         else:
                             tags_A['motor_vehicle'] = 'no'
                             tags_A['microcar'] = 'no'
+                            _promote_for_base_routing(tags_B)
 
                         b_id = self.next_way_id
                         self.next_way_id += 1
