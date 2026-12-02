@@ -72,20 +72,36 @@ If the required geopackage databases are missing when running a query, the tool 
 
 ### Route Simulation & Automated Gap Diagnosis (`diagnose_route.py`)
 
-To diagnose why a microcar route takes a detour or fails to calculate, use [diagnose_route.py](../scripts/diagnose_route.py). It builds a NetworkX graph from the exact BromBrom routing logic and performs instant diagnostic gap analysis:
+To diagnose why a microcar route takes a detour or fails to calculate, use [diagnose_route.py](../scripts/diagnose_route.py). It invokes OsmAnd's real Java `RoutePlannerFrontEnd` via [OsmAndRouteCheck.java](../scripts/OsmAndRouteCheck.java) against the compiled `OsmAndMapCreator/NL_BromBrom_tagged.obf` and [config/routing.xml](../config/routing.xml), and automatically falls back to NetworkX gap analysis if no route is found:
 
 ```bash
 # Simulate a microcar route between two coordinates
 python scripts/diagnose_route.py --start <LAT,LON> --end <LAT,LON>
 
-# Example: Enkhuizen to Lelystad
-python scripts/diagnose_route.py --start 52.704,5.291 --end 52.518,5.471
+# Simulate with 'Drukke wegen vermijden' and intermediate stops
+python scripts/diagnose_route.py --start 53.18545,5.49580 --end 53.3250,6.0000 --avoid-busy --via 53.215,5.615 --via 53.258,5.765
+
+# Pass extra routing.xml parameters or test an alternate routing.xml
+python scripts/diagnose_route.py --start 52.704,5.291 --end 52.518,5.471 --param avoid_tunnels=true --routing-xml /tmp/test.xml
 ```
 
+> [!WARNING]
+> Do **not** use OsmAnd's `MainUtilities test-routing -vehicle=BromBrom` CLI for custom profiles — it silently falls back to `vehicle=car` (routing on motorways). Always use `diagnose_route.py` / `OsmAndRouteCheck.java`, which loads `BromBrom` directly via `RoutingConfiguration.Builder.build("BromBrom", ...)`.
+
 #### Diagnostic Capabilities
-* **Success Path:** Prints the exact turn-by-turn OSM way sequence, distance, and highway types.
-* **One-Way Bottleneck Detection:** If a directed route fails, automatically runs Stage 1 undirected graph search to pinpoint the exact one-way edges (`oneway=yes`) pointing in the reverse direction, complete with direct clickable OpenStreetMap URLs (`https://www.openstreetmap.org/way/<ID>`).
-* **Graph Disconnection & Spatial Gap Analysis:** If the road network is physically cut (e.g. by C9 signs, motorroad tags, or missing access tags), automatically computes the minimum spatial gap (in meters), pinpoints the coordinates, and lists candidate roads near the gap with their restriction status (`C9_BLOCKED`, `MOTORROAD_YES`, `CYCLEWAY_WITHOUT_MICROCAR_YES`, etc.).
+* **Exact OsmAnd Reproduction:** Uses the compiled `.obf`, `routing.xml`, turn penalties, turn restrictions, and vehicle dimensions (`weight=0.5`, `height=1.6`, `length=3.0`, `width=1.5`) — prints turn-by-turn street names, highway classes, speed limits, distances, and real OSM way IDs.
+* **One-Way Bottleneck Detection:** If OsmAnd returns no route, automatically runs Stage 1 undirected graph search (`nl_roads.gpkg` + `nl_roads_brom.gpkg`) to pinpoint reversed `oneway=yes` edges with direct OpenStreetMap URLs.
+* **Graph Disconnection & Spatial Gap Analysis:** If the network is physically cut (C9 signs, `motorroad=yes`, missing `microcar=yes`), computes the minimum spatial gap in meters and lists candidate roads with restriction reasons (`C9_BLOCKED`, `MOTORROAD_YES`, `CYCLEWAY_NO_EXEMPTION`, etc.). Pass `--gap-only` to run gap analysis directly.
+
+### Routing Ticket Triage & OsmAnd `routing.xml` Traps
+
+Before editing [config/routing.xml](../config/routing.xml) for a user routing report, check two unknowns first:
+1. **`Drukke wegen vermijden` state:** `profile_brombrom.json` does not reset `avoid_busy_roads`, so once toggled in OsmAnd it persists across `.osf` updates. Always reproduce with both `--avoid-busy` and default.
+2. **Installed update date:** Confirm the user updated after the latest routing release before assuming current `HEAD` produced the screenshot.
+
+When editing [config/routing.xml](../config/routing.xml), keep two OsmAnd engine rules in mind:
+* **`obstacle` vs `obstacle_time`:** `<point attribute="obstacle">` controls **routing cost** (path selection, e.g. avoiding city traffic lights); `<point attribute="obstacle_time">` controls **ETA display only**.
+* **Java vs C++ native parity:** Android and iOS run OsmAnd's native C++ router (`OsmAnd-core/src/Routing/RoutingConfiguration.cpp`). Before introducing non-trivial XML constructs (such as nested `<if>` conditions), verify support in `RoutingConfiguration.cpp`, not only in Java `OsmAndMapCreator`.
 
 
 ## Visual Inspection with QGIS

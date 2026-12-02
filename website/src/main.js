@@ -541,24 +541,36 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Handle URL hash to open contact modal directly
-  const handleHashContact = () => {
-    if (window.location.hash === '#contact') {
+  // Handle URL hash for contact modal and FAQ deep-links (e.g. #faq-drukke-wegen)
+  const handleHashNavigation = () => {
+    const hash = window.location.hash;
+    if (hash === '#contact') {
       if (contactModal) {
         contactModal.classList.add('active');
         if (window.turnstile) {
           window.turnstile.reset();
         }
       }
+      return;
+    }
+    if (hash.startsWith('#faq-')) {
+      const target = document.getElementById(hash.slice(1));
+      if (target && target.classList.contains('faq-item')) {
+        target.closest('.fade-in')?.classList.add('visible');
+        target.classList.add('active');
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
     }
   };
-
-  // Run on page load and hash change
-  handleHashContact();
-  window.addEventListener('hashchange', handleHashContact);
 
   updateLanguage('nl');
   initCarousel();
   fetchLatestVersion();
+
+  // Run hash navigation after initial language/carousel layout settles
+  handleHashNavigation();
+  window.addEventListener('hashchange', handleHashNavigation);
 });
 
