@@ -602,56 +602,109 @@ def test_minor_road_name_match_does_not_block_major_bonus():
         "Major primary highway must win snap over minor residential street even if sign has minor street's name"
     )
 
+def _run_tag_way(way_id, tags, forbidden_ways=None, exemption_ways=None):
+    from unittest.mock import MagicMock
+    from scripts import tag_c9_roads
+
+    writer = MagicMock()
+    handler = tag_c9_roads.TagC9Handler(
+        writer,
+        forbidden_ways=forbidden_ways or set(),
+        way_snaps={},
+        exemption_ways=exemption_ways or set(),
+    )
+    w = MagicMock()
+    w.id = way_id
+    w.tags = tags
+    w.nodes = []
+    handler.way(w)
+    return w.replace.call_args[1]['tags']
+
+
 def test_cycleway_microcar_yes_isolated_to_ndw():
     """Verify TagC9Handler strips stray OSM microcar=yes on footway/pedestrian/bridleway/steps,
     honors explicit OSM microcar=yes on permitted cycleways/paths and normal roads, honors
     NDW-exempted cycleways, and prioritizes forbidden over exemption on overlap."""
-    from unittest.mock import MagicMock
-    from scripts import tag_c9_roads
-
-    def run_way(way_id, tags, forbidden_ways=None, exemption_ways=None):
-        writer = MagicMock()
-        handler = tag_c9_roads.TagC9Handler(
-            writer,
-            forbidden_ways=forbidden_ways or set(),
-            way_snaps={},
-            exemption_ways=exemption_ways or set(),
-        )
-        w = MagicMock()
-        w.id = way_id
-        w.tags = tags
-        w.nodes = []
-        handler.way(w)
-        if w.replace.called:
-            return w.replace.call_args[1]['tags']
-        return tags
-
     # Case 1: footway / pedestrian / bridleway / steps with stray OSM microcar=yes -> strip microcar=yes
     for hw in ('footway', 'pedestrian', 'bridleway', 'steps'):
-        tags_1 = run_way(101, {'highway': hw, 'microcar': 'yes'}, exemption_ways={999})
+        tags_1 = _run_tag_way(101, {'highway': hw, 'microcar': 'yes'}, exemption_ways={999})
         assert 'microcar' not in tags_1, f"Stray OSM microcar=yes on {hw} must be stripped"
         assert tags_1.get('motor_vehicle') != 'yes'
 
     # Case 2: Explicitly permitted OSM cycleway/path with microcar=yes (e.g. Kiltunnelweg) -> promoted
     for hw in ('cycleway', 'path'):
-        tags_2a = run_way(105, {'highway': hw, 'microcar': 'yes'}, exemption_ways={999})
+        tags_2a = _run_tag_way(105, {'highway': hw, 'microcar': 'yes'}, exemption_ways={999})
         assert tags_2a['microcar'] == 'yes'
         assert tags_2a['motor_vehicle'] == 'yes'
 
     # Case 3: Cycleway with NDW exemption -> allow with microcar=yes + motor_vehicle=yes
-    tags_2 = run_way(102, {'highway': 'cycleway', 'motor_vehicle': 'no'}, exemption_ways={102, 999})
+    tags_2 = _run_tag_way(102, {'highway': 'cycleway', 'motor_vehicle': 'no'}, exemption_ways={102, 999})
     assert tags_2['microcar'] == 'yes'
     assert tags_2['motor_vehicle'] == 'yes'
 
     # Case 4: Normal unclassified road with OSM microcar=yes (e.g. Hollandse Brug) -> allowed
-    tags_3 = run_way(103, {'highway': 'unclassified', 'microcar': 'yes', 'motor_vehicle': 'no'}, exemption_ways={999})
+    tags_3 = _run_tag_way(103, {'highway': 'unclassified', 'microcar': 'yes', 'motor_vehicle': 'no'}, exemption_ways={999})
     assert tags_3['microcar'] == 'yes'
     assert tags_3['motor_vehicle'] == 'yes'
 
     # Case 5: Overlap between forbidden_ways and exemption_ways -> forbidden wins
-    tags_4 = run_way(104, {'highway': 'primary'}, forbidden_ways={104}, exemption_ways={104})
+    tags_4 = _run_tag_way(104, {'highway': 'primary'}, forbidden_ways={104}, exemption_ways={104})
     assert tags_4['microcar'] == 'no'
     assert tags_4['motor_vehicle'] == 'no'
+
+
+def test_tag_c9_handler_base_routing_promotion():
+    """Verify routable unclassified/road ways and microcar=yes cycleway/path/busway links promote
+    to tertiary for OBF BASE routing, while blocked/private/service/residential/living_street/track
+    ways remain unpromoted."""
+    from types import SimpleNamespace
+    from unittest.mock import MagicMock
+    from scripts import tag_c9_roads
+
+    # Routable rural unclassified & road -> promoted to tertiary
+    assert _run_tag_way(1, {'highway': 'unclassified', 'maxspeed': '60'})['highway'] == 'tertiary'
+    assert _run_tag_way(2, {'highway': 'road'})['highway'] == 'tertiary'
+    # Access precedence: more-specific motor_vehicle=yes/motorcar=yes overrides access=no/private
+    assert _run_tag_way(12, {'highway': 'unclassified', 'access': 'no', 'motor_vehicle': 'yes'})['highway'] == 'tertiary'
+    assert _run_tag_way(13, {'highway': 'unclassified', 'access': 'private', 'motorcar': 'yes'})['highway'] == 'tertiary'
+    assert _run_tag_way(14, {'highway': 'unclassified', 'access': 'yes', 'motor_vehicle': 'no'})['highway'] == 'unclassified'
+    # microcar=yes cycleway/path/busway -> promoted to tertiary (keeps microcar=yes for 30/40 km/h speed rules)
+    for hw in ('cycleway', 'path', 'busway'):
+        t_ex = _run_tag_way(3, {'highway': hw, 'microcar': 'yes'})
+        assert t_ex['highway'] == 'tertiary' and t_ex['microcar'] == 'yes'
+    # Blocked / private / forbidden unclassified -> NOT promoted
+    assert _run_tag_way(4, {'highway': 'unclassified', 'access': 'private'})['highway'] == 'unclassified'
+    assert _run_tag_way(5, {'highway': 'unclassified', 'motor_vehicle': 'no'})['highway'] == 'unclassified'
+    assert _run_tag_way(6, {'highway': 'unclassified', 'microcar': 'no'})['highway'] == 'unclassified'
+    assert _run_tag_way(7, {'highway': 'unclassified'}, forbidden_ways={7})['highway'] == 'unclassified'
+    # Local/unpaved classes keep their routing.xml penalties even when microcar=yes
+    for hw in ('residential', 'service', 'living_street', 'track'):
+        assert _run_tag_way(8, {'highway': hw})['highway'] == hw
+        assert _run_tag_way(9, {'highway': hw, 'microcar': 'yes'})['highway'] == hw
+    # Primary/secondary keep their original class (avoid_busy_roads depends on it)
+    assert _run_tag_way(10, {'highway': 'primary', 'maxspeed': '80'})['highway'] == 'primary'
+    assert _run_tag_way(11, {'highway': 'secondary', 'maxspeed': '80'})['highway'] == 'secondary'
+
+    # C9-split unclassified way: only the open half is promoted to tertiary
+    written = []
+    writer = MagicMock()
+    writer.add_way.side_effect = lambda obj: written.append(obj)
+    snaps = {20: [{'lon': 4.4880, 'lat': 52.1390, 'bearing': 180.0}]}
+    handler = tag_c9_roads.TagC9Handler(writer, forbidden_ways={20}, way_snaps=snaps)
+    w = MagicMock()
+    w.id = 20
+    w.tags = {'highway': 'unclassified', 'maxspeed': '60'}
+    w.nodes = [
+        SimpleNamespace(ref=1, lon=4.4880, lat=52.1385),
+        SimpleNamespace(ref=2, lon=4.4880, lat=52.1390),
+        SimpleNamespace(ref=3, lon=4.4880, lat=52.1395),
+    ]
+    w.replace.side_effect = lambda **kw: SimpleNamespace(id=kw['id'], tags=kw['tags'])
+    handler.way(w)
+    handler.flush_split_ways()
+    assert len(written) == 2
+    assert written[0].tags['microcar'] == 'no' and written[0].tags['highway'] == 'unclassified'
+    assert 'microcar' not in written[1].tags and written[1].tags['highway'] == 'tertiary'
 
 
 def test_snap_g_exemptions_excludes_pre_warnings_and_forbidden(tmp_path, monkeypatch):
