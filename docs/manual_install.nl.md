@@ -30,9 +30,9 @@ De iOS-versie van [OsmAnd](https://www.osmand.net/) biedt standaard ondersteunin
 > ⚠️ **Sla stap 7–9 niet over** — [OsmAnd](https://www.osmand.net/) activeert nieuwe profielen niet automatisch.
 
 > [!NOTE]
-> **Apple CarPlay**: Navigatie op het scherm van je iPhone is 100% gratis. Wil je OsmAnd projecteren op het dashboardscherm van je brommobiel via Apple CarPlay, dan vereist OsmAnd een betaalde licentie (**Maps+** of **Pro**). **Maps+ is ruim voldoende** (Pro is niet nodig). OsmAnd biedt in de App Store regelmatig seizoenskortingen aan.
+> **Apple CarPlay**: Zowel navigatie op het scherm van je iPhone als projectie op het dashboardscherm via Apple CarPlay is 100% gratis in OsmAnd 5.5+ (geen betaalde licentie of abonnement nodig).
 >
-> *(BromBrom is een onafhankelijk open-source project en is niet gelieerd aan of gesponsord door OsmAnd; betalingen gaan rechtstreeks naar OsmAnd).*
+> *(BromBrom is een onafhankelijk open-source project en is niet gelieerd aan of gesponsord door OsmAnd).*
 
 ## 🤖 Android-apparaten (Zonder Manager-app)
 
@@ -58,9 +58,9 @@ Als je liever niet de BromBrom Manager-app gebruikt, kun je handmatig exact hetz
 > ⚠️ **Sla stap 8–10 niet over** — [OsmAnd](https://www.osmand.net/) activeert nieuwe profielen niet automatisch.
 
 > [!NOTE]
-> **Android Auto**: Navigatie direct op je telefoonscherm is 100% gratis. Wil je OsmAnd projecteren op het dashboard van je brommobiel via Android Auto, dan vereist OsmAnd een betaalde licentie (**Maps+** of **Pro**). **Maps+ is ruim voldoende** (Pro is niet nodig). OsmAnd biedt in de Google Play Store regelmatig seizoenskortingen aan.
+> **Android Auto**: Zowel navigatie op je telefoonscherm als projectie op het dashboard van je brommobiel via Android Auto is 100% gratis in OsmAnd 5.5+ via Google Play (geen betaalde licentie of abonnement nodig).
 >
-> *(BromBrom is een onafhankelijk open-source project en is niet gelieerd aan of gesponsord door OsmAnd; betalingen gaan rechtstreeks naar OsmAnd).*
+> *(BromBrom is een onafhankelijk open-source project en is niet gelieerd aan of gesponsord door OsmAnd).*
 
 ## 📸 Visuele Handleiding
 

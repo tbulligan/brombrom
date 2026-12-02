@@ -30,9 +30,9 @@ The iOS version of [OsmAnd](https://www.osmand.net/) natively supports OsmAnd Sm
 > ⚠️ **Do not skip steps 7–9** — [OsmAnd](https://www.osmand.net/) does not enable new profiles automatically.
 
 > [!NOTE]
-> **Apple CarPlay**: Navigating directly on your iPhone is completely free. Displaying OsmAnd on your car screen via Apple CarPlay requires an OsmAnd paid license (**Maps+** or **Pro**). **Maps+ is fully sufficient** (Pro is not required). OsmAnd regularly runs seasonal discounts in the App Store.
+> **Apple CarPlay**: Both navigating on your iPhone and displaying OsmAnd on your car screen via Apple CarPlay are completely free in OsmAnd 5.5+ (no paid license or subscription required).
 >
-> *(BromBrom is an independent open-source project not affiliated with or commissioned by OsmAnd; all fees go directly to OsmAnd).*
+> *(BromBrom is an independent open-source project not affiliated with or commissioned by OsmAnd).*
 
 ## 🤖 Android Devices (Without Manager App)
 
@@ -58,9 +58,9 @@ If you prefer not to use the BromBrom Manager app, you can achieve the exact sam
 > ⚠️ **Do not skip steps 8–10** — [OsmAnd](https://www.osmand.net/) does not enable new profiles automatically.
 
 > [!NOTE]
-> **Android Auto**: Navigating directly on your phone screen is completely free. Projecting OsmAnd onto your car dashboard via Android Auto requires an OsmAnd paid license (**Maps+** or **Pro**). **Maps+ is fully sufficient** (Pro is not required). OsmAnd regularly runs seasonal discounts in the Google Play Store.
+> **Android Auto**: Both navigating on your phone screen and projecting OsmAnd onto your car dashboard via Android Auto are completely free in OsmAnd 5.5+ from Google Play (no paid license or subscription required).
 >
-> *(BromBrom is an independent open-source project not affiliated with or commissioned by OsmAnd; all fees go directly to OsmAnd).*
+> *(BromBrom is an independent open-source project not affiliated with or commissioned by OsmAnd).*
 
 ## 📸 Visual Setup Guide
 
