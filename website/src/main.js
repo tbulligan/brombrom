@@ -16,8 +16,7 @@ const translations = {
     feat_2_title: "Gesproken Aanwijzingen",
     feat_2_desc: "Navigeer ontspannen met duidelijke stemaanwijzingen en rijstrookbegeleiding die je precies vertellen waar je moet voorsorteren.",
     feat_3_title: "Offline & Op je Dashboard",
-    feat_3_desc: "Volledig offline navigeren zonder internet of dataverbruik. Werkt naadloos op je telefoonscherm of direct op het dashboard via Android Auto*.",
-    feat_3_footnote: "* Android Auto vereist OsmAnd Maps+ (<a href=\"#faq\" class=\"js-open-faq-auto\" style=\"text-decoration: underline; color: inherit;\">zie FAQ</a>).",
+    feat_3_desc: "Volledig offline navigeren zonder internet of dataverbruik. Werkt naadloos op je telefoonscherm of direct op het dashboard via Android Auto.",
     feat_4_title: "Rustige & Kronkelige Routes",
     feat_4_desc: "Schakel optioneel 'Drukke wegen vermijden' in om verkeersaders te omzeilen en ontspannen binnendoor te rijden.",
     install_title: "Start binnen enkele minuten",
@@ -45,9 +44,7 @@ const translations = {
     faq_q11: "Hoe zet ik gesproken meldingen voor <strong>verkeersdrempels of zebrapaden</strong> aan of uit?",
     faq_a11: "<ol><li>In OsmAnd: open het menu (<strong>drie streepjes ☰</strong>) &rarr; <strong>Instellingen</strong> &rarr; kies <strong>BromBrom</strong>.</li><li>Tik op <strong>Navigatie-instellingen</strong> &rarr; <strong>Gesproken instructies</strong>.</li><li>Onder het kopje <strong>Meld</strong>: schakel <strong>Verkeerswaarschuwingen</strong> (drempels) of <strong>Zebrapaden</strong> uit of aan.</li></ol>",
     faq_q5: "Werkt de app ook op een <strong>iPhone</strong> (Apple iOS)?",
-    faq_a5: "<p>De automatische BromBrom Manager-app is er <strong>alleen voor Android</strong>. Op iOS installeer je de kaarten handmatig in drie stappen:</p><ol><li>Download <a href=\"https://github.com/tbulligan/brombrom/releases/latest\" target=\"_blank\" class=\"link-subtle\" style=\"text-decoration: underline;\"><strong>BromBrom.osf</strong></a> (of via de <a href=\"#ios-guide\" class=\"link-subtle\" style=\"text-decoration: underline;\">iOS-knop hierboven</a>).</li><li>Open het bestand in <strong>OsmAnd</strong> &rarr; vink <strong>Instellingen</strong> en <strong>Bronnen</strong> aan &rarr; tik op <strong>Doorgaan</strong> &rarr; kies <strong>Toepassen</strong>.</li><li>In OsmAnd: open menu (<strong>☰</strong>) &rarr; <strong>Instellingen</strong> &rarr; <strong>Profielen configureren</strong> &rarr; zet <strong>BromBrom</strong> op <strong>AAN</strong> (oranje) en overige profielen op <strong>UIT</strong>.</li></ol><div class=\"faq-note\"><p><strong>Uitgebreide uitleg nodig?</strong> Bekijk de <a href=\"https://github.com/tbulligan/brombrom/blob/main/docs/manual_install.nl.md\" target=\"_blank\" class=\"link-subtle\" style=\"text-decoration: underline;\">handleiding voor iPhone (iOS)</a> op GitHub.</p><p><strong>Apple CarPlay:</strong> Navigatie op telefoonscherm is gratis; CarPlay op dashboard vereist OsmAnd <strong>Maps+</strong> licentie.</p></div>",
-    faq_q12: "Heb ik een <strong>betaalde OsmAnd-licentie</strong> nodig voor <strong>Android Auto</strong>?",
-    faq_a12: "<p>Op het <strong>telefoonscherm</strong> is navigatie met OsmAnd <strong>volledig gratis</strong>.</p><p>Alleen voor projectie op het dashboardscherm via <strong>Android Auto</strong> vraagt OsmAnd een licentie:</p><ul><li><strong>Maps+</strong> (jaarlijks of eenmalig): <em>Ruim voldoende</em> voor Android Auto en onbeperkte kaarten.</li><li><strong>Pro</strong>: Bevat extra functies, maar is <strong>niet nodig</strong> voor BromBrom.</li></ul><div class=\"faq-note\"><p><strong>Tip:</strong> OsmAnd biedt regelmatig flinke kortingen aan.</p><p><strong>Disclaimer:</strong> BromBrom is een onafhankelijk project en verdient niets aan OsmAnd.</p></div>",
+    faq_a5: "<p>De automatische BromBrom Manager-app is er <strong>alleen voor Android</strong>. Op iOS installeer je de kaarten handmatig in drie stappen:</p><ol><li>Download <a href=\"https://github.com/tbulligan/brombrom/releases/latest\" target=\"_blank\" class=\"link-subtle\" style=\"text-decoration: underline;\"><strong>BromBrom.osf</strong></a> (of via de <a href=\"#ios-guide\" class=\"link-subtle\" style=\"text-decoration: underline;\">iOS-knop hierboven</a>).</li><li>Open het bestand in <strong>OsmAnd</strong> &rarr; vink <strong>Instellingen</strong> en <strong>Bronnen</strong> aan &rarr; tik op <strong>Doorgaan</strong> &rarr; kies <strong>Toepassen</strong>.</li><li>In OsmAnd: open menu (<strong>☰</strong>) &rarr; <strong>Instellingen</strong> &rarr; <strong>Profielen configureren</strong> &rarr; zet <strong>BromBrom</strong> op <strong>AAN</strong> (oranje) en overige profielen op <strong>UIT</strong>.</li></ol><div class=\"faq-note\"><p><strong>Uitgebreide uitleg nodig?</strong> Bekijk de <a href=\"https://github.com/tbulligan/brombrom/blob/main/docs/manual_install.nl.md\" target=\"_blank\" class=\"link-subtle\" style=\"text-decoration: underline;\">handleiding voor iPhone (iOS)</a> op GitHub.</p><p><strong>Apple CarPlay:</strong> Zowel navigatie op het telefoonscherm als CarPlay op het dashboard is gratis in OsmAnd 5.5+.</p></div>",
     faq_q9: "Is BromBrom <strong>gratis</strong>? Mag ik de app <strong>commercieel</strong> gebruiken?",
     faq_a9: "<p>BromBrom is <strong>100% gratis voor persoonlijk gebruik</strong>.</p><p>Voor <strong>commercieel gebruik</strong> (zoals in een verhuurbedrijf, garage, rijschool of bezorgdienst) of herdistributie is vooraf schriftelijke toestemming nodig. Neem hiervoor <a href=\"#\" id=\"open-contact-btn\" class=\"link-subtle js-open-contact\" style=\"text-decoration: underline;\">contact met mij op</a>.</p>",
     faq_q6: "Is de app ook geschikt voor een <strong>scootmobiel</strong> of <strong>Canta</strong>?",
@@ -107,8 +104,7 @@ const translations = {
     feat_2_title: "Voice & Lane Guidance",
     feat_2_desc: "Drive stress-free with turn-by-turn spoken guidance and lane assistance telling you exactly where to merge or turn.",
     feat_3_title: "Offline & Dashboard-Ready",
-    feat_3_desc: "Navigate fully offline without internet or data usage. Works seamlessly on your phone screen or directly on your dashboard via Android Auto*.",
-    feat_3_footnote: "* Requires OsmAnd Maps+ (<a href=\"#faq\" class=\"js-open-faq-auto\" style=\"text-decoration: underline; color: inherit;\">see FAQ</a>).",
+    feat_3_desc: "Navigate fully offline without internet or data usage. Works seamlessly on your phone screen or directly on your dashboard via Android Auto.",
     feat_4_title: "Scenic & Quiet Routes",
     feat_4_desc: "Optionally enable 'Avoid busy roads' to bypass arterial traffic and enjoy relaxed cruising along calm countryside roads.",
     install_title: "Get Started in Minutes",
@@ -136,9 +132,7 @@ const translations = {
     faq_q11: "How do I turn voice alerts for <strong>speed bumps or pedestrian crossings</strong> on or off?",
     faq_a11: "<ol><li>In OsmAnd: open menu (<strong>three lines ☰</strong>) &rarr; <strong>Settings</strong> &rarr; select <strong>BromBrom</strong>.</li><li>Tap <strong>Navigation settings</strong> &rarr; <strong>Voice prompts</strong>.</li><li>Under <strong>Report</strong>: toggle <strong>Traffic warnings</strong> (speed bumps) or <strong>Pedestrian crosswalks</strong> on or off.</li></ol>",
     faq_q5: "Does the app work on an <strong>iPhone</strong> (Apple iOS)?",
-    faq_a5: "<p>The BromBrom Manager app is <strong>Android-only</strong>. On iOS, install maps manually in three steps:</p><ol><li>Download <a href=\"https://github.com/tbulligan/brombrom/releases/latest\" target=\"_blank\" class=\"link-subtle\" style=\"text-decoration: underline;\"><strong>BromBrom.osf</strong></a> (or via the <a href=\"#ios-guide\" class=\"link-subtle\" style=\"text-decoration: underline;\">iOS button above</a>).</li><li>Open the file in <strong>OsmAnd</strong> &rarr; check <strong>Settings</strong> and <strong>Resources</strong> &rarr; tap <strong>Continue</strong> &rarr; choose <strong>Apply</strong>.</li><li>In OsmAnd: open menu (<strong>☰</strong>) &rarr; <strong>Settings</strong> &rarr; <strong>Configure profiles</strong> &rarr; switch <strong>BromBrom</strong> to <strong>ON</strong> (orange) and other profiles to <strong>OFF</strong>.</li></ol><div class=\"faq-note\"><p><strong>Need more details?</strong> See the <a href=\"https://github.com/tbulligan/brombrom/blob/main/docs/manual_install.md\" target=\"_blank\" class=\"link-subtle\" style=\"text-decoration: underline;\">iPhone (iOS) setup guide</a> on GitHub.</p><p><strong>Apple CarPlay:</strong> Screen navigation is free; CarPlay on car dashboard requires OsmAnd <strong>Maps+</strong> license.</p></div>",
-    faq_q12: "Do I need a <strong>paid OsmAnd subscription</strong> for <strong>Android Auto</strong>?",
-    faq_a12: "<p>On your <strong>phone screen</strong>, OsmAnd navigation is <strong>completely free</strong>.</p><p>A paid license is only required to display navigation on your car dashboard via <strong>Android Auto</strong>:</p><ul><li><strong>Maps+</strong> (annual or one-time): <em>Fully sufficient</em> for Android Auto and unlimited maps.</li><li><strong>Pro</strong>: Adds extras, but is <strong>not needed</strong> for BromBrom.</li></ul><div class=\"faq-note\"><p><strong>Tip:</strong> OsmAnd regularly offers substantial discounts.</p><p><strong>Disclaimer:</strong> BromBrom is an independent open-source project and receives no money from OsmAnd.</p></div>",
+    faq_a5: "<p>The BromBrom Manager app is <strong>Android-only</strong>. On iOS, install maps manually in three steps:</p><ol><li>Download <a href=\"https://github.com/tbulligan/brombrom/releases/latest\" target=\"_blank\" class=\"link-subtle\" style=\"text-decoration: underline;\"><strong>BromBrom.osf</strong></a> (or via the <a href=\"#ios-guide\" class=\"link-subtle\" style=\"text-decoration: underline;\">iOS button above</a>).</li><li>Open the file in <strong>OsmAnd</strong> &rarr; check <strong>Settings</strong> and <strong>Resources</strong> &rarr; tap <strong>Continue</strong> &rarr; choose <strong>Apply</strong>.</li><li>In OsmAnd: open menu (<strong>☰</strong>) &rarr; <strong>Settings</strong> &rarr; <strong>Configure profiles</strong> &rarr; switch <strong>BromBrom</strong> to <strong>ON</strong> (orange) and other profiles to <strong>OFF</strong>.</li></ol><div class=\"faq-note\"><p><strong>Need more details?</strong> See the <a href=\"https://github.com/tbulligan/brombrom/blob/main/docs/manual_install.md\" target=\"_blank\" class=\"link-subtle\" style=\"text-decoration: underline;\">iPhone (iOS) setup guide</a> on GitHub.</p><p><strong>Apple CarPlay:</strong> Both phone screen navigation and CarPlay on your car dashboard are free in OsmAnd 5.5+.</p></div>",
     faq_q9: "Is BromBrom <strong>free</strong>? Can I use it <strong>commercially</strong>?",
     faq_a9: "<p>BromBrom is <strong>100% free for personal use</strong>.</p><p>For <strong>commercial use</strong> (microcar rental, dealerships, driving schools, fleet operations) or redistribution, prior written permission is required. Please <a href=\"#\" id=\"open-contact-btn\" class=\"link-subtle js-open-contact\" style=\"text-decoration: underline;\">contact me directly</a>.</p>",
     faq_q6: "Is the app suitable for <strong>mobility scooters</strong>, <strong>Cantas</strong>, or <strong>invalid carriages</strong>?",
@@ -428,20 +422,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const item = btn.parentElement;
       item.classList.toggle('active');
     });
-  });
-
-  // Smooth scroll and auto-expand for Android Auto FAQ from card footnote
-  document.addEventListener('click', (e) => {
-    const trigger = e.target.closest('.js-open-faq-auto');
-    if (trigger) {
-      e.preventDefault();
-      const autoBtn = document.getElementById('faq-btn-auto');
-      if (autoBtn) {
-        const item = autoBtn.parentElement;
-        item.classList.add('active');
-        autoBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }
   });
 
   // Contact Modal Logic
