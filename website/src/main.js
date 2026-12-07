@@ -25,11 +25,8 @@ const translations = {
     tip_desc: "Geen app nodig! Voor iOS (iPhone) kun je het BromBrom.osf-bestand direct downloaden en openen in OsmAnd. Let op: handmatige installaties worden <strong>niet automatisch bijgewerkt</strong>; je zult de nieuwste versie zelf moeten downloaden voor updates. Bekijk de <a href='https://github.com/tbulligan/brombrom/blob/main/docs/manual_install.nl.md' target='_blank' class='link-subtle' style='text-decoration: underline;'>Handleiding Handmatige Installatie</a> op GitHub voor alle details.",
     tip_btn: "Download BromBrom.osf",
     footer_copy: "&copy; 2026 BromBrom Project.",
-    footer_sub: "Open source en gratis. Data gebaseerd op OpenStreetMap & NDW.",
+    footer_sub: "Open source (GPLv3) en gratis. Data gebaseerd op OpenStreetMap & NDW.",
     footer_disclaimer: "BromBrom is een onafhankelijk initiatief en is niet gelieerd aan OsmAnd.",
-    support_title: "Steun het Project",
-    support_desc: "BromBrom is gratis voor persoonlijk, niet-commercieel gebruik (open-source). Vind je het project nuttig? Steun mij met een kopje koffie om de hosting en kaarten-updates mogelijk te maken!",
-    coffee: "Trakteer mee op een koffie",
     faq_title: "Veelgestelde Vragen",
     faq_q8: "Er gebeurt niets na het tikken op <strong>\"OPEN OSMAND\"</strong>. Wat kan ik doen?",
     faq_a8: "<p>OsmAnd stond waarschijnlijk nog open op de achtergrond.</p><p><strong>Zo los je dit op:</strong></p><ol><li>Sluit OsmAnd helemaal af (veeg OsmAnd weg uit het scherm met recente apps).</li><li>Open BromBrom Manager &rarr; tik op <strong>Hulp & Probleemoplossing</strong> &rarr; <strong>\"BromBrom opnieuw installeren in OsmAnd\"</strong>.</li><li>Tik na het downloaden op <strong>OPEN OSMAND</strong>.</li><li>In OsmAnd: vink <strong>Instellingen</strong> en <strong>Bronnen</strong> aan &rarr; tik op <strong>Doorgaan</strong> &rarr; kies <strong>Alles vervangen</strong>.</li></ol>",
@@ -45,27 +42,26 @@ const translations = {
     faq_a11: "<ol><li>In OsmAnd: open het menu (<strong>drie streepjes ☰</strong>) &rarr; <strong>Instellingen</strong> &rarr; kies <strong>BromBrom</strong>.</li><li>Tik op <strong>Navigatie-instellingen</strong> &rarr; <strong>Gesproken instructies</strong>.</li><li>Onder het kopje <strong>Meld</strong>: schakel <strong>Verkeerswaarschuwingen</strong> (drempels) of <strong>Zebrapaden</strong> uit of aan.</li></ol>",
     faq_q5: "Werkt de app ook op een <strong>iPhone</strong> (Apple iOS)?",
     faq_a5: "<p>De automatische BromBrom Manager-app is er <strong>alleen voor Android</strong>. Op iOS installeer je de kaarten handmatig in drie stappen:</p><ol><li>Download <a href=\"https://github.com/tbulligan/brombrom/releases/latest\" target=\"_blank\" class=\"link-subtle\" style=\"text-decoration: underline;\"><strong>BromBrom.osf</strong></a> (of via de <a href=\"#ios-guide\" class=\"link-subtle\" style=\"text-decoration: underline;\">iOS-knop hierboven</a>).</li><li>Open het bestand in <strong>OsmAnd</strong> &rarr; vink <strong>Instellingen</strong> en <strong>Bronnen</strong> aan &rarr; tik op <strong>Doorgaan</strong> &rarr; kies <strong>Toepassen</strong>.</li><li>In OsmAnd: open menu (<strong>☰</strong>) &rarr; <strong>Instellingen</strong> &rarr; <strong>Profielen configureren</strong> &rarr; zet <strong>BromBrom</strong> op <strong>AAN</strong> (oranje) en overige profielen op <strong>UIT</strong>.</li></ol><div class=\"faq-note\"><p><strong>Uitgebreide uitleg nodig?</strong> Bekijk de <a href=\"https://github.com/tbulligan/brombrom/blob/main/docs/manual_install.nl.md\" target=\"_blank\" class=\"link-subtle\" style=\"text-decoration: underline;\">handleiding voor iPhone (iOS)</a> op GitHub.</p><p><strong>Apple CarPlay:</strong> Zowel navigatie op het telefoonscherm als CarPlay op het dashboard is gratis in OsmAnd 5.5+.</p></div>",
-    faq_q9: "Is BromBrom <strong>gratis</strong>? Mag ik de app <strong>commercieel</strong> gebruiken?",
-    faq_a9: "<p>BromBrom is <strong>100% gratis voor persoonlijk gebruik</strong>.</p><p>Voor <strong>commercieel gebruik</strong> (zoals in een verhuurbedrijf, garage, rijschool of bezorgdienst) of herdistributie is vooraf schriftelijke toestemming nodig. Neem hiervoor <a href=\"#\" id=\"open-contact-btn\" class=\"link-subtle js-open-contact\" style=\"text-decoration: underline;\">contact met mij op</a>.</p>",
+    faq_q9: "Is BromBrom <strong>gratis</strong>?",
+    faq_a9: "<p>Ja. BromBrom is <strong>100% gratis en open-source</strong> (GPLv3) — een onafhankelijk hobbyproject voor veilige brommobielnavigatie, vrij te gebruiken en te delen.</p>",
     faq_q6: "Is de app ook geschikt voor een <strong>scootmobiel</strong> of <strong>Canta</strong>?",
     faq_a6: "<p><strong>Nee.</strong> BromBrom is uitsluitend gemaakt voor 45 km/u brommobielen (zoals Ligier, Aixam, Microcar).</p><p>Brommobielen moeten volgens de wet op de autorijbaan rijden. Scootmobielen en Cantas (gehandicaptenvoertuigen) mogen juist over het fietspad en het trottoir rijden. Gebruik BromBrom daar niet voor; de routeplanner stuurt je dan over de autorijbaan.</p>",
     faq_q7: "Kan ik de app ook in <strong>België</strong> of <strong>Duitsland</strong> gebruiken?",
     faq_a7: "<p><strong>Nee.</strong> BromBrom is specifiek ontwikkeld voor de Nederlandse wetgeving en weginfrastructuur (met officiële NDW-data voor Nederlandse C9-borden). Buiten Nederland gelden andere regels en bebording voor 45 km/u voertuigen.</p>",
     contact_title: "Contact Opnemen",
-    contact_desc: "Heb je vragen, feedback of een bug? Stuur direct een bericht.",
+    contact_desc: "Heb je vragen, feedback of een bug? Stuur een bericht of mail naar <a href=\"mailto:brombrom@bulligan.com\">brombrom@bulligan.com</a>.",
     contact_notice: "De meeste problemen worden al in de Visuele Handleiding en Veelgestelde Vragen beantwoord.",
     contact_label_name: "Naam",
     contact_label_email: "E-mailadres",
     contact_label_subject: "Onderwerp",
     contact_opt_feedback: "Algemene feedback",
     contact_opt_bug: "Navigatie- of kaartfout rapporteren",
-    contact_opt_commercial: "Commercieel / Samenwerking",
     contact_opt_other: "Overig",
-    contact_label_company: "Bedrijf / Organisatie (Optioneel)",
     contact_label_msg: "Bericht",
     contact_btn_send: "Verstuur Bericht",
     faq_fallback_text: "Staat je vraag er niet tussen?",
     faq_fallback_link: "Neem contact op",
+    faq_fallback_or: "of mail naar",
     carousel_section_title: "Visuele Handleiding",
     carousel_mode_first_time: "Eerste Installatie",
     carousel_mode_update: "Updates",
@@ -113,11 +109,9 @@ const translations = {
     tip_desc: "No app needed! For iOS (iPhone), you can download the BromBrom.osf file directly and open it in OsmAnd. Note: manual installations <strong>do not update automatically</strong>; you will need to manually download the latest version to get updates. Check the <a href='https://github.com/tbulligan/brombrom/blob/main/docs/manual_install.md' target='_blank' class='link-subtle' style='text-decoration: underline;'>Manual Installation Guide</a> on GitHub for detailed steps.",
     tip_btn: "Download BromBrom.osf",
     footer_copy: "&copy; 2026 BromBrom Project.",
-    footer_sub: "Open source and free. Data based on OpenStreetMap & NDW.",
+    footer_sub: "Open source (GPLv3) and free. Data based on OpenStreetMap & NDW.",
     footer_disclaimer: "BromBrom is an independent open-source project and is not affiliated with OsmAnd.",
     badge_label: "Available Now",
-    support_title: "Support the Project",
-    coffee: "Buy me a coffee",
     faq_title: "Frequently Asked Questions",
     faq_q8: "Nothing happens after tapping <strong>\"OPEN OSMAND\"</strong>. What should I do?",
     faq_a8: "<p>OsmAnd was likely still running in the background.</p><p><strong>How to resolve:</strong></p><ol><li>Completely close OsmAnd (swipe it away from recent apps).</li><li>Open BromBrom Manager &rarr; tap <strong>Help</strong> &rarr; <strong>\"Re-install BromBrom in OsmAnd\"</strong>.</li><li>When the download finishes, tap <strong>OPEN OSMAND</strong>.</li><li>In OsmAnd: check both <strong>Settings</strong> and <strong>Resources</strong> &rarr; tap <strong>Continue</strong> &rarr; choose <strong>Replace all</strong>.</li></ol>",
@@ -133,27 +127,26 @@ const translations = {
     faq_a11: "<ol><li>In OsmAnd: open menu (<strong>three lines ☰</strong>) &rarr; <strong>Settings</strong> &rarr; select <strong>BromBrom</strong>.</li><li>Tap <strong>Navigation settings</strong> &rarr; <strong>Voice prompts</strong>.</li><li>Under <strong>Report</strong>: toggle <strong>Traffic warnings</strong> (speed bumps) or <strong>Pedestrian crosswalks</strong> on or off.</li></ol>",
     faq_q5: "Does the app work on an <strong>iPhone</strong> (Apple iOS)?",
     faq_a5: "<p>The BromBrom Manager app is <strong>Android-only</strong>. On iOS, install maps manually in three steps:</p><ol><li>Download <a href=\"https://github.com/tbulligan/brombrom/releases/latest\" target=\"_blank\" class=\"link-subtle\" style=\"text-decoration: underline;\"><strong>BromBrom.osf</strong></a> (or via the <a href=\"#ios-guide\" class=\"link-subtle\" style=\"text-decoration: underline;\">iOS button above</a>).</li><li>Open the file in <strong>OsmAnd</strong> &rarr; check <strong>Settings</strong> and <strong>Resources</strong> &rarr; tap <strong>Continue</strong> &rarr; choose <strong>Apply</strong>.</li><li>In OsmAnd: open menu (<strong>☰</strong>) &rarr; <strong>Settings</strong> &rarr; <strong>Configure profiles</strong> &rarr; switch <strong>BromBrom</strong> to <strong>ON</strong> (orange) and other profiles to <strong>OFF</strong>.</li></ol><div class=\"faq-note\"><p><strong>Need more details?</strong> See the <a href=\"https://github.com/tbulligan/brombrom/blob/main/docs/manual_install.md\" target=\"_blank\" class=\"link-subtle\" style=\"text-decoration: underline;\">iPhone (iOS) setup guide</a> on GitHub.</p><p><strong>Apple CarPlay:</strong> Both phone screen navigation and CarPlay on your car dashboard are free in OsmAnd 5.5+.</p></div>",
-    faq_q9: "Is BromBrom <strong>free</strong>? Can I use it <strong>commercially</strong>?",
-    faq_a9: "<p>BromBrom is <strong>100% free for personal use</strong>.</p><p>For <strong>commercial use</strong> (microcar rental, dealerships, driving schools, fleet operations) or redistribution, prior written permission is required. Please <a href=\"#\" id=\"open-contact-btn\" class=\"link-subtle js-open-contact\" style=\"text-decoration: underline;\">contact me directly</a>.</p>",
+    faq_q9: "Is BromBrom <strong>free</strong>?",
+    faq_a9: "<p>Yes. BromBrom is <strong>100% free and open-source</strong> (GPLv3) — an independent hobby project for safe microcar navigation, free to use and share.</p>",
     faq_q6: "Is the app suitable for <strong>mobility scooters</strong>, <strong>Cantas</strong>, or <strong>invalid carriages</strong>?",
     faq_a6: "<p><strong>No.</strong> BromBrom is built exclusively for 45 km/u microcars (such as Ligier, Aixam, Microcar).</p><p>Microcars must legally drive on the main roadway. Mobility scooters and Cantas (invalid carriages) are permitted on cycle paths and sidewalks. Do not use BromBrom for them; it will route you onto vehicle roadways.</p>",
     faq_q7: "Can I use the app in <strong>Belgium</strong> or <strong>Germany</strong>?",
     faq_a7: "<p><strong>No.</strong> BromBrom is specifically built for Dutch traffic laws and road networks (using official NDW sign data for Dutch C9 signs). Foreign signs and microcar regulations are not supported.</p>",
     contact_title: "Get in Touch",
-    contact_desc: "Have questions, feedback, or a bug? Send a message directly.",
+    contact_desc: "Have questions, feedback, or a bug? Send a message or email <a href=\"mailto:brombrom@bulligan.com\">brombrom@bulligan.com</a>.",
     contact_notice: "Most issues are already answered in the Visual Setup Guide and Frequently Asked Questions.",
     contact_label_name: "Name",
     contact_label_email: "Email Address",
     contact_label_subject: "Subject",
     contact_opt_feedback: "General feedback",
     contact_opt_bug: "Report a navigation or map error",
-    contact_opt_commercial: "Commercial / Partnership",
     contact_opt_other: "Other",
-    contact_label_company: "Company / Organization (Optional)",
     contact_label_msg: "Message",
     contact_btn_send: "Send Message",
     faq_fallback_text: "Question not answered?",
     faq_fallback_link: "Get in touch",
+    faq_fallback_or: "or email",
     carousel_section_title: "Visual Setup Guide",
     carousel_mode_first_time: "First-Time Setup",
     carousel_mode_update: "Updates",
@@ -431,7 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const contactStatus = document.getElementById('contact-status');
 
   document.addEventListener('click', (e) => {
-    if (e.target && (e.target.id === 'open-contact-btn' || e.target.classList.contains('js-open-contact') || e.target.closest('.js-open-contact'))) {
+    if (e.target?.closest?.('.js-open-contact')) {
       e.preventDefault();
       if (contactModal) {
         contactModal.classList.add('active');
@@ -472,10 +465,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const payload = Object.fromEntries(formData);
-      if (payload.company && payload.message) {
-        payload.message = `Company: ${payload.company}\n\n${payload.message}`;
-      }
-      delete payload.company;
 
       if (payload.subject && payload.message) {
         payload.message = `[Category: ${payload.subject}]\n${payload.message}`;

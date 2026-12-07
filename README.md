@@ -11,7 +11,7 @@
 [![Website](https://img.shields.io/badge/Website-Live-brightgreen?logo=google-chrome)](https://brombrom.bulligan.com/)
 [![Google Play](https://img.shields.io/badge/Google_Play-App-004D40?logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.brombrom.app)
 
-**BromBrom** creates a professional-grade **[OsmAnd](https://www.osmand.net/)** navigation package specifically for L6e microcars (*Brommobielen*) in the Netherlands. It solves the unique routing challenges of microcars by rigorously excluding forbidden roads (C9 signs, motorways, expressways) from the map data using official NDW traffic data and OpenStreetMap.
+**BromBrom** creates a dedicated **[OsmAnd](https://www.osmand.net/)** navigation package specifically for L6e microcars (*Brommobielen*) in the Netherlands. It solves the unique routing challenges of microcars by rigorously excluding forbidden roads (C9 signs, motorways, expressways) from the map data using official NDW traffic data and OpenStreetMap.
 
 [OsmAnd](https://www.osmand.net/) is a free and open-source offline navigation app for Android and iOS: https://osmand.net.
 
@@ -24,8 +24,6 @@
 - **Voice & Turn Guidance**: 100% free voice navigation and lane guidance.
 - **Android Auto**: Optional dashboard projection (free in OsmAnd 5.5+ via Google Play).
 - **Zero-Touch Deployment**: [Latest files](https://github.com/tbulligan/brombrom/releases/latest) ready for your phone.
-
-> **Support the Project**: If BromBrom helps you navigate safely, [consider buying me a coffee ☕](https://buymeacoffee.com/brombrom). For commercial licensing or partnership inquiries, please use the [Contact Form](https://brombrom.bulligan.com/#contact).
 
 ---
 
@@ -186,4 +184,7 @@ docker run --rm -v $(pwd):/app brombrom-builder
 - **Traffic signs**: Provided by [NDW](https://www.ndw.nu/) (Nationaal Dataportaal Wegverkeer).
 
 ### Project License
-© 2026 Tomaso Bulligan. All Rights Reserved. **Personal, non-commercial use only.** For commercial licensing, redistribution requests, or partnership inquiries, please contact the author via the [Contact Form](https://brombrom.bulligan.com/#contact).
+© 2026 Tomaso Bulligan. Licensed under the **[GNU General Public License v3.0](LICENSE)** (`GPL-3.0-or-later`). Free and open-source software — anyone may use, inspect, modify, and redistribute it, provided shared modifications remain open under GPLv3. Provided **as is**, without warranty of any kind.
+
+### Contact
+Questions, feedback, or map errors: email [brombrom@bulligan.com](mailto:brombrom@bulligan.com), use the [contact form](https://brombrom.bulligan.com/#contact), or open a [GitHub Issue](https://github.com/tbulligan/brombrom/issues).

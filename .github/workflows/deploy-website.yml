@@ -7,7 +7,6 @@ on:
       - "website/**"
       - "assets/**"
       - "!assets/playstore/**"
-      - "!assets/buymeacoffee/**"
       - ".github/workflows/deploy-website.yml"
   pull_request:
     branches: ["main"]
@@ -15,7 +14,6 @@ on:
       - "website/**"
       - "assets/**"
       - "!assets/playstore/**"
-      - "!assets/buymeacoffee/**"
       - ".github/workflows/deploy-website.yml"
   workflow_dispatch:
 
@@ -47,7 +45,7 @@ jobs:
           cd website
           npm ci
           npm run build
-          rm -rf dist/assets/playstore dist/assets/buymeacoffee
+          rm -rf dist/assets/playstore
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

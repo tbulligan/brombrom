@@ -362,13 +362,12 @@
 
           <div class="faq-item" id="faq-free">
             <button class="faq-question">
-              <span data-i18n="faq_q9">Is BromBrom <strong>gratis</strong>? Mag ik de app <strong>commercieel</strong> gebruiken?</span>
+              <span data-i18n="faq_q9">Is BromBrom <strong>gratis</strong>?</span>
               <i class="ph ph-caret-down"></i>
             </button>
             <div class="faq-answer">
               <div class="faq-body" data-i18n="faq_a9">
-                <p>BromBrom is <strong>100% gratis voor persoonlijk gebruik</strong>.</p>
-                <p>Voor <strong>commercieel gebruik</strong> (zoals in een verhuurbedrijf, garage, rijschool of bezorgdienst) of herdistributie is vooraf schriftelijke toestemming nodig. Neem hiervoor <a href="#" id="open-contact-btn" class="link-subtle js-open-contact" style="text-decoration: underline;">contact met mij op</a>.</p>
+                <p>Ja. BromBrom is <strong>100% gratis en open-source</strong> (GPLv3) — een onafhankelijk hobbyproject voor veilige brommobielnavigatie, vrij te gebruiken en te delen.</p>
               </div>
             </div>
           </div>
@@ -403,23 +402,10 @@
         <div class="faq-fallback">
           <p>
             <span data-i18n="faq_fallback_text">Staat je vraag er niet tussen?</span>
-            <a href="#" class="js-open-contact" data-i18n="faq_fallback_link">Neem contact op</a>.
+            <a href="#" class="js-open-contact" data-i18n="faq_fallback_link">Neem contact op</a>
+            <span data-i18n="faq_fallback_or">of mail naar</span>
+            <a href="mailto:brombrom@bulligan.com">brombrom@bulligan.com</a>.
           </p>
-        </div>
-      </section>
-      <!-- Support Section -->
-      <section id="support" class="fade-in">
-        <div class="support-card">
-          <div class="support-icon">
-            <i class="ph-fill ph-heart"></i>
-          </div>
-          <h2 data-i18n="support_title">Steun het Project</h2>
-          <p class="support-desc" data-i18n="support_desc">BromBrom is gratis en open-source. Vind je het project
-            nuttig? Steun mij met een kopje koffie om de hosting en kaarten-updates mogelijk te maken!</p>
-          <a href="https://buymeacoffee.com/brombrom" target="_blank" class="btn btn-coffee">
-            <i class="ph-bold ph-coffee"></i>
-            <span data-i18n="coffee">Trakteer mee op een koffie</span>
-          </a>
         </div>
       </section>
     </main>
@@ -431,7 +417,7 @@
         <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0.5rem 0;">
           Powered by <a href="https://osmand.net" target="_blank"
             style="text-decoration: underline; color:inherit;">OsmAnd</a>.
-          <span data-i18n="footer_sub">Open source en gratis. Data van OpenStreetMap & NDW.</span>
+          <span data-i18n="footer_sub">Open source (GPLv3) en gratis. Data van OpenStreetMap & NDW.</span>
         </p>
 
         <p class="footer-disclaimer" data-i18n="footer_disclaimer" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">
@@ -453,8 +439,7 @@
         <i class="ph ph-x"></i>
       </button>
       <h2 data-i18n="contact_title">Contact Opnemen</h2>
-      <p data-i18n="contact_desc" class="modal-desc">Heb je vragen over commercieel gebruik of samenwerkingen? Stuur
-        direct een bericht.</p>
+      <p data-i18n="contact_desc" class="modal-desc">Heb je vragen, feedback of een bug? Stuur een bericht of mail naar <a href="mailto:brombrom@bulligan.com">brombrom@bulligan.com</a>.</p>
 
       <div class="contact-notice-box">
         <i class="ph-bold ph-info"></i>
@@ -475,13 +460,8 @@
           <select id="contact-subject" name="subject" required>
             <option value="Feedback" data-i18n="contact_opt_feedback">Algemene feedback</option>
             <option value="Bug / Map Error" data-i18n="contact_opt_bug">Navigatie- of kaartfout rapporteren</option>
-            <option value="Commercial / Partnership" data-i18n="contact_opt_commercial">Commercieel / Samenwerking</option>
             <option value="Other" data-i18n="contact_opt_other">Overig</option>
           </select>
-        </div>
-        <div class="form-group">
-          <label for="contact-company" data-i18n="contact_label_company">Bedrijf / Organisatie (Optioneel)</label>
-          <input type="text" id="contact-company" name="company" placeholder="Bedrijfsnaam (Optioneel)" />
         </div>
         <div class="form-group">
           <label for="contact-message" data-i18n="contact_label_msg">Bericht</label>

@@ -1525,37 +1525,6 @@ class _InstallerScreenState extends State<InstallerScreen> with WidgetsBindingOb
                     ),
                   ),
                 ),
-                const SizedBox(height: 18),
-                // Happy path support: Buy Me A Coffee card (Delft Blue)
-                Material(
-                  color: const Color(0xFFF0F9FF), // Delft Blue 50
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    side: const BorderSide(color: Color(0xFFBAE6FD)), // Delft Blue 200
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    onTap: () => _launchUrl('https://buymeacoffee.com/brombrom'),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(Icons.coffee_rounded, color: Color(0xFF075985), size: 22),
-                          const SizedBox(width: 10),
-                          Text(
-                            _t('buy_coffee'),
-                            style: const TextStyle(
-                              color: Color(0xFF075985),
-                              fontWeight: FontWeight.bold,
-                              fontSize: 15,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
                 if (_showLogs)
                   Container(
                     margin: const EdgeInsets.only(top: 24),
