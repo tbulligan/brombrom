@@ -1057,16 +1057,6 @@ footer {
   line-height: 1.5;
 }
 
-.modal-desc a {
-  color: var(--primary);
-  text-decoration: underline;
-  font-weight: 600;
-}
-
-.modal-desc a:hover {
-  color: var(--primary-hover);
-}
-
 /* Form inputs styling */
 .form-group {
   margin-bottom: 1.25rem;

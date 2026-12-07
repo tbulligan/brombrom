@@ -187,4 +187,4 @@ docker run --rm -v $(pwd):/app brombrom-builder
 © 2026 Tomaso Bulligan. Licensed under the **[GNU General Public License v3.0](LICENSE)** (`GPL-3.0-or-later`). Free and open-source software — anyone may use, inspect, modify, and redistribute it, provided shared modifications remain open under GPLv3. Provided **as is**, without warranty of any kind.
 
 ### Contact
-Questions, feedback, or map errors: email [brombrom@bulligan.com](mailto:brombrom@bulligan.com), use the [contact form](https://brombrom.bulligan.com/#contact), or open a [GitHub Issue](https://github.com/tbulligan/brombrom/issues).
+Questions, feedback, or map errors: use the [contact form](https://brombrom.bulligan.com/#contact) or open a [GitHub Issue](https://github.com/tbulligan/brombrom/issues).
